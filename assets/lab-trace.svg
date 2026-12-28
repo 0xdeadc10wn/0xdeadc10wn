@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="172" viewBox="0 0 1000 172" role="img" aria-labelledby="title desc">
+<title id="title">Lab workflow trace</title>
+<desc id="desc">A subtle animated signal moves through five stages: reconnaissance, enumeration, analysis, exploitation and verification.</desc>
+<defs>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#2b352d"/></pattern>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .f { fill:#d8e0d4; } .m { fill:#879184; } .d { fill:#536052; } .g { fill:#b7dc91; }
+    .wire { fill:none; stroke:#354336; stroke-width:1.4; }
+  </style>
+</defs>
+<rect x=".5" y=".5" width="999" height="171" rx="8" fill="#090d0a" stroke="#485448"/>
+<rect x="1" y="1" width="998" height="170" rx="8" fill="url(#dots)"/>
+<text x="24" y="25" font-size="9" letter-spacing="1.5" class="m">LAB TRACE / A RECURRING ROUTE</text>
+<text x="976" y="25" text-anchor="end" font-size="8" letter-spacing="1.2" class="d">SIMULATED WORKFLOW · NOT LIVE TELEMETRY</text>
+<path d="M24 36H976" stroke="#29352c"/>
+
+<path class="wire" d="M105 91H895"/>
+<path d="M105 91H895" fill="none" stroke="#9fc77f" stroke-width="1.2" stroke-dasharray="3 10" opacity=".32">
+  <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="2.4s" repeatCount="indefinite"/>
+</path>
+
+<g>
+  <circle cx="105" cy="91" r="17" fill="#0d140e" stroke="#536a50" stroke-width="1.2"/>
+  <circle cx="105" cy="91" r="5" fill="#b7dc91"/>
+  <text x="105" y="125" text-anchor="middle" font-size="10" letter-spacing="1" class="f">RECON</text>
+  <text x="105" y="140" text-anchor="middle" font-size="8" class="d">find surface</text>
+</g>
+<g>
+  <circle cx="302" cy="91" r="17" fill="#0d140e" stroke="#536a50" stroke-width="1.2"/>
+  <circle cx="302" cy="91" r="5" fill="#b7dc91"/>
+  <text x="302" y="125" text-anchor="middle" font-size="10" letter-spacing="1" class="f">ENUM</text>
+  <text x="302" y="140" text-anchor="middle" font-size="8" class="d">map paths</text>
+</g>
+<g>
+  <circle cx="500" cy="91" r="17" fill="#0d140e" stroke="#536a50" stroke-width="1.2"/>
+  <circle cx="500" cy="91" r="5" fill="#b7dc91"/>
+  <text x="500" y="125" text-anchor="middle" font-size="10" letter-spacing="1" class="f">ANALYZE</text>
+  <text x="500" y="140" text-anchor="middle" font-size="8" class="d">validate clues</text>
+</g>
+<g>
+  <circle cx="698" cy="91" r="17" fill="#0d140e" stroke="#536a50" stroke-width="1.2"/>
+  <circle cx="698" cy="91" r="5" fill="#b7dc91"/>
+  <text x="698" y="125" text-anchor="middle" font-size="10" letter-spacing="1" class="f">EXPLOIT</text>
+  <text x="698" y="140" text-anchor="middle" font-size="8" class="d">test assumptions</text>
+</g>
+<g>
+  <circle cx="895" cy="91" r="17" fill="#0d140e" stroke="#536a50" stroke-width="1.2"/>
+  <circle cx="895" cy="91" r="5" fill="#b7dc91"/>
+  <text x="895" y="125" text-anchor="middle" font-size="10" letter-spacing="1" class="f">VERIFY</text>
+  <text x="895" y="140" text-anchor="middle" font-size="8" class="d">check impact</text>
+</g>
+
+<circle r="5.5" fill="#d9efb6" stroke="#8fac79" stroke-width="1">
+  <animate attributeName="cx" values="105;302;500;698;895;105" keyTimes="0;.25;.5;.75;1" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;.06;.9;.96;1" dur="6s" repeatCount="indefinite"/>
+</circle>
+<circle r="15" fill="none" stroke="#b7dc91" stroke-width="1" opacity="0">
+  <animate attributeName="cx" values="105;302;500;698;895;105" keyTimes="0;.25;.5;.75;1" dur="6s" repeatCount="indefinite"/>
+  <animate attributeName="r" values="7;18;7" dur="1.5s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values=".3;0;.3" dur="1.5s" repeatCount="indefinite"/>
+</circle>
+<text x="24" y="161" font-size="7.5" letter-spacing="1" class="d">NO TWO MACHINES FOLLOW THE SAME PATH</text>
+<text x="976" y="161" text-anchor="end" font-size="7.5" letter-spacing="1" class="d">LOOP / END OF TRACE</text>
+</svg>

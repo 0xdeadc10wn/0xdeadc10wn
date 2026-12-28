@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+<title id="title">Adixkali offensive security terminal</title>
+<desc id="desc">A dark terminal workspace with animated command output, a subtle scanline and a compact session information panel.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#18201b" stroke-width="0.7"/>
+  </pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#a8d68b" stop-opacity=".16"/>
+    <stop offset=".55" stop-color="#a8d68b" stop-opacity=".045"/>
+    <stop offset="1" stop-color="#a8d68b" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="screen"><rect x="1" y="1" width="998" height="328" rx="9"/></clipPath>
+  <clipPath id="line0"><rect x="31" y="70" width="500" height="20"><animate attributeName="width" from="0" to="500" begin=".25s" dur=".55s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line1"><rect x="31" y="99" width="500" height="20"><animate attributeName="width" from="0" to="500" begin=".9s" dur=".5s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line2"><rect x="31" y="125" width="500" height="20"><animate attributeName="width" from="0" to="500" begin="1.45s" dur=".8s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line3"><rect x="31" y="174" width="500" height="20"><animate attributeName="width" from="0" to="500" begin="2.4s" dur=".65s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line4"><rect x="31" y="203" width="500" height="20"><animate attributeName="width" from="0" to="500" begin="3.1s" dur=".65s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line5"><rect x="31" y="229" width="500" height="20"><animate attributeName="width" from="0" to="500" begin="3.65s" dur=".7s" fill="freeze"/></rect></clipPath>
+  <clipPath id="line6"><rect x="31" y="255" width="500" height="20"><animate attributeName="width" from="0" to="500" begin="4.25s" dur=".9s" fill="freeze"/></rect></clipPath>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { fill: #788477; }
+    .dim { fill: #4e5a50; }
+    .fg { fill: #d9e2d5; }
+    .green { fill: #b7dc91; }
+    .rule { stroke: #29352c; }
+    .tag { fill: #101811; stroke: #334433; }
+  </style>
+</defs>
+<g clip-path="url(#screen)">
+  <rect width="1000" height="330" rx="9" fill="#090d0a"/>
+  <rect width="1000" height="330" fill="url(#grid)" opacity=".7"/>
+  <rect x="1" y="1" width="998" height="35" rx="8" fill="#111711" stroke="#344034"/>
+  <rect x="1" y="28" width="998" height="8" fill="#111711"/>
+  <circle cx="22" cy="18" r="5.2" fill="#69736a"/>
+  <circle cx="41" cy="18" r="5.2" fill="#69736a"/>
+  <circle cx="60" cy="18" r="5.2" fill="#69736a"/>
+  <text x="500" y="22" text-anchor="middle" font-size="11" letter-spacing="1.1" class="muted">adixkali@lab : ~/workspace</text>
+  <text x="976" y="22" text-anchor="end" font-size="8" letter-spacing="1.1" class="muted">SESSION 0x7F3A</text>
+
+  <text x="30" y="54" font-size="8" letter-spacing="1.5" class="dim">INTERACTIVE SHELL / ZSH</text>
+  <text x="970" y="54" text-anchor="end" font-size="8" letter-spacing="1.5" class="dim">LOCAL LAB ENVIRONMENT</text>
+  <path d="M25 61H975" class="rule" stroke-width="1"/>
+
+  <rect x="25" y="66" width="625" height="224" rx="4" fill="#0b100c" stroke="#263329"/>
+  <rect x="25" y="66" width="625" height="224" rx="4" fill="url(#fade)"/>
+  <path d="M666 66V290" class="rule"/>
+
+  <g clip-path="url(#line0)">
+    <text x="31" y="85" font-size="13" class="green">aditya@lab</text><text x="111" y="85" font-size="13" class="muted">:~$</text><text x="142" y="85" font-size="13" class="fg">whoami</text>
+  </g>
+  <g clip-path="url(#line1)"><text x="31" y="114" font-size="14" class="fg">Aditya</text></g>
+  <g clip-path="url(#line2)"><text x="31" y="140" font-size="13" class="muted">curious enough to check twice.</text></g>
+
+  <g clip-path="url(#line3)">
+    <text x="31" y="189" font-size="12" class="green">aditya@lab</text><text x="111" y="189" font-size="12" class="muted">:~$</text><text x="142" y="189" font-size="12" class="fg">./assumptions --verify</text>
+  </g>
+  <g clip-path="url(#line4)"><text x="31" y="218" font-size="11.5" class="green">[+]</text><text x="59" y="218" font-size="11.5" class="fg">exposed services ........ enumerated</text></g>
+  <g clip-path="url(#line5)"><text x="31" y="244" font-size="11.5" class="green">[+]</text><text x="59" y="244" font-size="11.5" class="fg">unexpected response ..... captured</text></g>
+  <g clip-path="url(#line6)"><text x="31" y="270" font-size="11.5" fill="#d5c18b">[!]</text><text x="59" y="270" font-size="11.5" class="fg">assumption rejected ..... investigate again</text></g>
+
+  <text x="31" y="284" font-size="12" class="green">aditya@lab</text><text x="111" y="284" font-size="12" class="muted">:~$</text>
+  <rect x="132" y="273" width="7" height="14" rx="1" class="green">
+    <animate attributeName="opacity" values="1;0;1" dur="1.05s" repeatCount="indefinite"/>
+  </rect>
+
+  <text x="691" y="82" font-size="9" letter-spacing="1.5" class="muted">SESSION DATA</text>
+  <path d="M690 91H975" class="rule"/>
+  <text x="691" y="117" font-size="9" letter-spacing="1" class="dim">HOST</text>
+  <text x="974" y="117" text-anchor="end" font-size="12" class="fg">aditya@lab</text>
+  <text x="691" y="146" font-size="9" letter-spacing="1" class="dim">SHELL</text>
+  <text x="974" y="146" text-anchor="end" font-size="12" class="fg">zsh / bash</text>
+  <text x="691" y="175" font-size="9" letter-spacing="1" class="dim">WORKSPACE</text>
+  <text x="974" y="175" text-anchor="end" font-size="12" class="fg">offensive security</text>
+  <text x="691" y="204" font-size="9" letter-spacing="1" class="dim">CURRENT OBJECTIVE</text>
+  <text x="974" y="204" text-anchor="end" font-size="12" class="green">OSCP</text>
+  <path d="M690 222H975" class="rule"/>
+  <rect x="691" y="239" width="78" height="20" rx="3" class="tag"/>
+  <text x="730" y="253" text-anchor="middle" font-size="8" letter-spacing=".8" class="green">LAB ONLY</text>
+  <text x="786" y="253" font-size="9" class="muted">scope stays in bounds</text>
+  <circle cx="696" cy="278" r="3" fill="#a8d68b"><animate attributeName="opacity" values=".35;1;.35" dur="2.3s" repeatCount="indefinite"/></circle>
+  <text x="708" y="281" font-size="9" letter-spacing="1" class="muted">STATUS: LEARNING / TESTING</text>
+
+  <path d="M25 315H975" stroke="#29352c"/>
+  <text x="30" y="326" font-size="7.5" letter-spacing="1.2" class="dim">TRACE 7F3A:1C :: NO SHORTCUTS / NO ASSUMPTIONS</text>
+  <text x="970" y="326" text-anchor="end" font-size="7.5" letter-spacing="1.2" class="dim">EOF</text>
+
+  <rect x="25" y="67" width="625" height="2" fill="#d9edb6" opacity=".0">
+    <animate attributeName="y" values="67;288;67" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.09;0" dur="8s" repeatCount="indefinite"/>
+  </rect>
+  <path d="M25 289H650" stroke="#a8d68b" opacity=".08">
+    <animate attributeName="opacity" values=".02;.16;.02" dur="4s" repeatCount="indefinite"/>
+  </path>
+</g>
+<rect x=".5" y=".5" width="999" height="329" rx="9" fill="none" stroke="#485448"/>
+</svg>
