@@ -8,7 +8,7 @@
 
 <img src="./assets/fault-trace.svg" alt="Monochrome hexadecimal fault trace signature" width="100%" />
 
-<img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&size=12&duration=2800&pause=1100&color=A3A3A3&center=true&vCenter=true&width=470&height=24&lines=enum+before+assumptions;one+more+service+to+check;debugging+the+obvious+again" alt="Rotating terminal-style status text" />
+<img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&amp;size=12&amp;duration=2800&amp;pause=1100&amp;color=A3A3A3&amp;center=true&amp;vCenter=true&amp;width=470&amp;height=24&amp;lines=enum+before+assumptions;one+more+service+to+check;debugging+the+obvious+again" alt="Rotating terminal-style status text" />
 
 [ `~/about` ](#whoami) &nbsp;·&nbsp; [ `~/focus` ](#current-focus) &nbsp;·&nbsp; [ `~/labs` ](#field-notes) &nbsp;·&nbsp; [ `~/work` ](#work)
 
@@ -25,8 +25,6 @@ I'm Aditya. I tend to get curious about systems, especially the parts that peopl
 Most of my time goes into exploring networks, poking at services, taking applications apart and figuring out where things can go wrong. Sometimes it leads to an interesting discovery. Sometimes it leads to an hour of debugging because I missed something embarrassingly obvious.
 
 I prefer understanding how something works over simply knowing which command to run. Linux, Windows, Active Directory and web security are where I spend most of my time experimenting.
-
-You'll usually find me somewhere between Hack The Box, TryHackMe, VulnHub, Proving Grounds and my own lab environments.
 
 Currently working towards OSCP, learning a little more every day and occasionally making systems question their life choices.
 
@@ -85,18 +83,12 @@ Currently working towards OSCP, learning a little more every day and occasionall
 
 A practical collection of field notes built while solving machines: enumeration, exploitation, Windows, Linux and Active Directory.
 
-<a id="open-source"></a>
-
-## `$ open-source`
-
-Getting involved in open-source projects and learning how to contribute beyond my own repositories. My first PR has been accepted by the project author and is awaiting merge.
-
 ## `$ recent-log`
 
 ```text
-[ LABS ]  Working through machines across multiple lab environments.
-[ NOTES ] Turning useful findings into practical, reusable notes.
-[ OSS  ]  First contribution accepted; merge pending.
+[ LABS ]  Working across HTB, THM, VulnHub, Proving Grounds and custom environments.
+[ NOTES ] Turning machine findings into practical, reusable field notes.
+[ OSS  ]  First PR accepted by project author; awaiting merge.
 ```
 
 ---
