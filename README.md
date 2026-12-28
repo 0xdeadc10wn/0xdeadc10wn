@@ -37,6 +37,10 @@
 </tr>
 </table>
 
+<div align="center">
+  <img src="./assets/dual-monitor-coding.gif" alt="Looping anime-style scene of a person working at a dual-monitor coding setup" width="380" />
+</div>
+
 ---
 
 <h3 id="focus"><code>$ current-focus</code></h3>
