@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+<title id="title">Animated security learning focus board</title>
+<desc id="desc">A dark technical dashboard showing current study focus areas: OSCP preparation, Windows and Active Directory, Linux privilege escalation, web security and low-level systems. A scan line and status indicators animate subtly.</desc>
+<defs>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#18201b" stroke-width=".7"/></pattern>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7dc91" stop-opacity="0"/><stop offset=".5" stop-color="#b7dc91" stop-opacity=".18"/><stop offset="1" stop-color="#b7dc91" stop-opacity="0"/></linearGradient>
+  <style>
+    text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .white{fill:#d9e2d5}.muted{fill:#879184}.dim{fill:#536052}.green{fill:#b7dc91}
+    .card{fill:#0b100c;stroke:#354336;stroke-width:1}
+    .line{stroke:#29352c;stroke-width:1}
+    .label{font-size:9px;letter-spacing:1.3px}
+    .name{font-size:13px;letter-spacing:.5px}
+    .sub{font-size:9px}
+  </style>
+</defs>
+<rect x=".5" y=".5" width="999" height="269" rx="8" fill="#090d0a" stroke="#485448"/>
+<rect x="1" y="1" width="998" height="268" rx="8" fill="url(#grid)"/>
+<text x="24" y="26" class="muted label">ACTIVE WORKSTREAMS / 2026—2027</text>
+<text x="976" y="26" text-anchor="end" class="dim label">FOCUS MATRIX · PERSONAL ROADMAP</text>
+<path d="M24 38H976" class="line"/>
+
+<rect x="24" y="54" width="952" height="62" rx="5" class="card"/>
+<rect x="24" y="54" width="952" height="62" rx="5" fill="url(#beam)">
+  <animate attributeName="opacity" values=".12;.75;.12" dur="5s" repeatCount="indefinite"/>
+</rect>
+<rect x="24" y="54" width="3" height="62" rx="1" fill="#b7dc91"/>
+<text x="46" y="77" class="green label">PRIMARY OBJECTIVE</text>
+<text x="46" y="99" class="white" font-size="20" letter-spacing="1.5">OSCP PREPARATION</text>
+<text x="951" y="78" text-anchor="end" class="muted sub">IN PROGRESS</text>
+<circle cx="955" cy="96" r="4" class="green"><animate attributeName="opacity" values=".25;1;.25" dur="1.8s" repeatCount="indefinite"/></circle>
+<text x="941" y="100" text-anchor="end" class="dim sub">ACTIVE</text>
+
+<g>
+  <rect x="24" y="132" width="300" height="88" rx="5" class="card"/>
+  <text x="42" y="154" class="dim label">01 / WINDOWS</text>
+  <text x="42" y="179" class="white name">ACTIVE DIRECTORY</text>
+  <text x="42" y="199" class="muted sub">Domain enumeration · Kerberos · Lateral movement</text>
+  <circle cx="300" cy="151" r="3.5" class="green"><animate attributeName="opacity" values=".3;1;.3" dur="2.2s" repeatCount="indefinite"/></circle>
+</g>
+<g>
+  <rect x="342" y="132" width="300" height="88" rx="5" class="card"/>
+  <text x="360" y="154" class="dim label">02 / LINUX</text>
+  <text x="360" y="179" class="white name">PRIVILEGE ESCALATION</text>
+  <text x="360" y="199" class="muted sub">Enumeration · Exploit paths · Root cause</text>
+  <circle cx="618" cy="151" r="3.5" class="green"><animate attributeName="opacity" values=".3;1;.3" dur="2.2s" begin=".5s" repeatCount="indefinite"/></circle>
+</g>
+<g>
+  <rect x="660" y="132" width="316" height="88" rx="5" class="card"/>
+  <text x="678" y="154" class="dim label">03 / WEB &amp; SYSTEMS</text>
+  <text x="678" y="179" class="white name">EXPLOITATION / LOW LEVEL</text>
+  <text x="678" y="199" class="muted sub">Web security · Assembly · Debugging</text>
+  <circle cx="952" cy="151" r="3.5" class="green"><animate attributeName="opacity" values=".3;1;.3" dur="2.2s" begin="1s" repeatCount="indefinite"/></circle>
+</g>
+
+<path d="M24 238H976" class="line"/>
+<text x="24" y="255" class="dim sub">LEARN THE MECHANISM</text>
+<text x="976" y="255" text-anchor="end" class="dim sub">PRACTICE → UNDERSTAND → DOCUMENT</text>
+<rect x="24" y="237" width="952" height="2" fill="#b7dc91" opacity="0">
+  <animate attributeName="x" values="24;976;24" dur="9s" repeatCount="indefinite"/>
+  <animate attributeName="opacity" values="0;.65;0" dur="9s" repeatCount="indefinite"/>
+</rect>
+</svg>

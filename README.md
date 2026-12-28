@@ -32,11 +32,6 @@
 <h1>90+</h1>
 <p><strong>LAB MACHINES EXPLORED</strong></p>
 <p><sub>HTB · THM · VulnHub · Proving Grounds · custom labs</sub></p>
-
-<hr/>
-
-<h2><a href="https://app.hackthebox.com/users/3061741">HTB / 37</a></h2>
-<p><sub>HACK THE BOX LEVEL</sub></p>
 <p><sub>Lab count is approximate across multiple environments.</sub></p>
 </td>
 </tr>
@@ -46,36 +41,9 @@
 
 <h3 id="focus"><code>$ current-focus</code></h3>
 
-<p>
-  <code>OSCP PREPARATION</code> &nbsp;
-  <code>WINDOWS / ACTIVE DIRECTORY</code> &nbsp;
-  <code>LINUX PRIVILEGE ESCALATION</code>
-</p>
-
-<h3><code>$ interests</code></h3>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<strong>SYSTEMS</strong><br/>
-Linux, Windows, networking and low-level internals.
-</td>
-<td width="50%" valign="top">
-<strong>OFFENSIVE SECURITY</strong><br/>
-Active Directory, web exploitation, enumeration and privilege escalation.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<strong>UNDER THE HOOD</strong><br/>
-x86-64 Assembly, debugging, memory and understanding software behaviour.
-</td>
-<td width="50%" valign="top">
-<strong>TOOLS / SCRIPTING</strong><br/>
-Nmap, Burp Suite, ffuf, Chisel, GDB, Python, Bash and PowerShell.
-</td>
-</tr>
-</table>
+<div align="center">
+<img src="./assets/focus-matrix.svg" alt="Animated focus matrix showing OSCP preparation, Active Directory, Linux privilege escalation, web security and low-level systems" width="100%" />
+</div>
 
 ---
 
@@ -93,10 +61,6 @@ Nmap, Burp Suite, ffuf, Chisel, GDB, Python, Bash and PowerShell.
 </td>
 </tr>
 </table>
-
-<h3><code>$ open-source</code></h3>
-
-<p>Exploring open-source projects beyond my own repositories. My first external PR has been accepted by the project author; the merge is pending while they work on other changes.</p>
 
 ---
 
