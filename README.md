@@ -6,9 +6,7 @@
 
 <sub>Linux · Windows · Active Directory · Web Security</sub>
 
-<img src="./assets/fault-trace.gif" alt="Animated terminal fault trace with hexadecimal exception codes" width="100%" />
-
-<img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&amp;size=12&amp;duration=2800&amp;pause=1100&amp;color=A3A3A3&amp;center=true&amp;vCenter=true&amp;width=470&amp;height=24&amp;lines=enum+before+assumptions;one+more+service+to+check;debugging+the+obvious+again" alt="Rotating terminal-style status text" />
+<img src="./assets/terminal-session.gif" alt="Animated terminal session with a moving scanline, shell prompts and diagnostic output" width="100%" />
 
 [ `~/about` ](#whoami) &nbsp;·&nbsp; [ `~/field-notes` ](#field-notes) &nbsp;·&nbsp; [ `~/focus` ](#current-focus) &nbsp;·&nbsp; [ `~/work` ](#work)
 
@@ -41,7 +39,7 @@ Currently working towards OSCP, learning a little more every day and occasionall
 <sub>LAB MACHINES EXPLORED</sub>
 </td>
 <td align="center" width="50%">
-<a href="https://app.hackthebox.com/users/3061741?profile-top-tab=machines&amp;ownership-period=1M&amp;profile-bottom-tab=prolabs"><strong>37</strong></a><br/>
+<a href="https://app.hackthebox.com/users/3061741"><strong>37</strong></a><br/>
 <sub>HACK THE BOX LEVEL</sub>
 </td>
 </tr>
@@ -98,15 +96,15 @@ Currently working towards OSCP, learning a little more every day and occasionall
 
 Exploring open-source projects and getting involved beyond my own repositories. My first external PR has been accepted by the project author; the merge is pending while the project moves forward.
 
-<a id="contribution-trace"></a>
+<a id="memory-view"></a>
 
-## `$ contribution-trace`
+## `$ memory-view`
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Adixkali/Adixkali/output/contribution-snake.gif" alt="Animated contribution snake moving through the GitHub contribution grid" width="100%" />
+<img src="./assets/memory-scan.gif" alt="Animated hexadecimal memory view with a scanning cursor moving across bytes and ASCII output" width="100%" />
 
-<sub>A small visual record of showing up and doing the work.</sub>
+<sub>READ ONLY · HEX VIEW · ROOT CAUSE PENDING</sub>
 
 </div>
 
