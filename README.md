@@ -38,7 +38,7 @@
 </table>
 
 <div align="center">
-  <img src="./assets/dual-monitor-coding.gif" alt="Animated illustrated late-night workspace with a person coding at two monitors" width="400" />
+  <img src="./assets/dual-monitor-coding.gif" alt="Animated illustrated late-night workspace with a person coding at two monitors" width="640" />
 </div>
 
 ---
