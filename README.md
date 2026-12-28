@@ -6,11 +6,11 @@
 
 <sub>Linux · Windows · Active Directory · Web Security</sub>
 
-<img src="./assets/fault-trace.svg" alt="Monochrome hexadecimal fault trace signature" width="100%" />
+<img src="./assets/fault-trace.gif" alt="Animated terminal fault trace with hexadecimal exception codes" width="100%" />
 
 <img src="https://readme-typing-svg.demolab.com/?font=JetBrains+Mono&amp;size=12&amp;duration=2800&amp;pause=1100&amp;color=A3A3A3&amp;center=true&amp;vCenter=true&amp;width=470&amp;height=24&amp;lines=enum+before+assumptions;one+more+service+to+check;debugging+the+obvious+again" alt="Rotating terminal-style status text" />
 
-[ `~/about` ](#whoami) &nbsp;·&nbsp; [ `~/focus` ](#current-focus) &nbsp;·&nbsp; [ `~/labs` ](#field-notes) &nbsp;·&nbsp; [ `~/work` ](#work)
+[ `~/about` ](#whoami) &nbsp;·&nbsp; [ `~/field-notes` ](#field-notes) &nbsp;·&nbsp; [ `~/focus` ](#current-focus) &nbsp;·&nbsp; [ `~/work` ](#work)
 
 </div>
 
@@ -27,12 +27,6 @@ Most of my time goes into exploring networks, poking at services, taking applica
 I prefer understanding how something works over simply knowing which command to run. Linux, Windows, Active Directory and web security are where I spend most of my time experimenting.
 
 Currently working towards OSCP, learning a little more every day and occasionally making systems question their life choices.
-
-<a id="current-focus"></a>
-
-## `$ current-focus`
-
-`OSCP PREPARATION` &nbsp; / &nbsp; `WINDOWS + ACTIVE DIRECTORY` &nbsp; / &nbsp; `LINUX PRIVILEGE ESCALATION`
 
 <a id="field-notes"></a>
 
@@ -53,17 +47,26 @@ Currently working towards OSCP, learning a little more every day and occasionall
 </tr>
 </table>
 
-<sub>Across Hack The Box, TryHackMe, VulnHub, Proving Grounds and custom-built labs. Lab count is approximate.</sub>
+<sub>HTB · THM · VulnHub · Proving Grounds · Custom labs</sub><br/>
+<sub>Lab count is approximate and includes machines across these environments.</sub>
 
 </div>
+
+<a id="current-focus"></a>
+
+## `$ current-focus`
+
+`OSCP PREPARATION` &nbsp; / &nbsp; `WINDOWS + ACTIVE DIRECTORY` &nbsp; / &nbsp; `LINUX PRIVILEGE ESCALATION`
 
 <a id="interests"></a>
 
 ## `$ interests`
 
-- **Systems:** Linux, Windows and low-level internals.
-- **Offensive security:** Active Directory, web exploitation, privilege escalation and network enumeration.
-- **Under the hood:** x86-64 Assembly, debugging and understanding how software behaves.
+| Area | What keeps me busy |
+|:---|:---|
+| **Systems** | Linux, Windows and low-level internals |
+| **Offensive security** | Active Directory, web exploitation, privilege escalation and network enumeration |
+| **Under the hood** | x86-64 Assembly, debugging and understanding how software behaves |
 
 <a id="toolbox"></a>
 
@@ -77,19 +80,35 @@ Currently working towards OSCP, learning a little more every day and occasionall
 
 ## `$ work`
 
-`~/projects/offensive-security-notes`
+<table>
+<tr>
+<td width="72%">
+<strong><a href="https://github.com/Adixkali/offensive-security-notes">OFFENSIVE SECURITY NOTES</a></strong><br/>
+<sub>A growing field manual built from actual lab work: enumeration, exploitation, Linux, Windows and Active Directory.</sub>
+</td>
+<td align="right">
+<sub><code>FIELD NOTES</code><br/><code>LINUX / WINDOWS / AD</code></sub>
+</td>
+</tr>
+</table>
 
-**[Offensive Security Notes](https://github.com/Adixkali/offensive-security-notes)**
+<a id="open-source"></a>
 
-A practical collection of field notes built while solving machines: enumeration, exploitation, Windows, Linux and Active Directory.
+## `$ open-source`
 
-## `$ recent-log`
+Exploring open-source projects and getting involved beyond my own repositories. My first external PR has been accepted by the project author; the merge is pending while the project moves forward.
 
-```text
-[ LABS ]  Working across HTB, THM, VulnHub, Proving Grounds and custom environments.
-[ NOTES ] Turning machine findings into practical, reusable field notes.
-[ OSS  ]  First PR accepted by project author; awaiting merge.
-```
+<a id="contribution-trace"></a>
+
+## `$ contribution-trace`
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/Adixkali/Adixkali/output/contribution-snake.gif" alt="Animated contribution snake moving through the GitHub contribution grid" width="100%" />
+
+<sub>A small visual record of showing up and doing the work.</sub>
+
+</div>
 
 ---
 
