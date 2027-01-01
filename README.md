@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/profile-hero.svg" alt="0xdeadc10wn personal workspace banner" width="100%" />
+<img src="./assets/profile-hero.svg" alt="Animated midnight-blue cyberpunk banner for 0xdeadc10wn" width="100%" />
 
 <p>
   <a href="#about"><code>ABOUT</code></a> &nbsp;·&nbsp;
@@ -8,6 +8,8 @@
   <a href="#current-focus"><code>FOCUS</code></a> &nbsp;·&nbsp;
   <a href="#selected-work"><code>PROJECTS</code></a>
 </p>
+
+<a href="https://0xdeadc10wn.github.io/0xdeadc10wn/"><strong>↗ OPEN THE INTERACTIVE ACTIVITY DASHBOARD</strong></a>
 
 <sub>OFFENSIVE SECURITY · SYSTEMS · BUILDING IN PUBLIC</sub>
 
@@ -25,13 +27,13 @@ I'm working towards OSCP, with a growing focus on Linux and Windows privilege es
 
 ## LIVE GITHUB TELEMETRY
 
-<img src="./assets/live-dashboard.svg" alt="Live GitHub dashboard showing public contributions, commit activity, repository count, followers, contribution calendar and language distribution" width="100%" />
+<a href="https://0xdeadc10wn.github.io/0xdeadc10wn/"><img src="./assets/live-dashboard.svg" alt="Animated GitHub activity dashboard with contribution trend, stats, language mix and contribution heatmap. Select to open the interactive dashboard." width="100%" /></a>
 
-<sub>Generated from GitHub's GraphQL API. Public contribution totals cover a rolling 365-day window. Language distribution is calculated from up to 100 of the most recently updated public repositories owned by this account. The dashboard refreshes twice daily after the workflow is enabled on the default branch.</sub>
+<p align="center"><sub>Hoverable charts, date-range filters, an interactive contribution map, language breakdown and searchable repositories live in the full dashboard.</sub></p>
 
 ## CURRENT FOCUS
 
-<img src="./assets/focus-board.svg" alt="Current learning focus: OSCP preparation, Active Directory, Linux privilege escalation, web security and Python tooling" width="100%" />
+<img src="./assets/focus-board.svg" alt="Animated learning focus board: OSCP preparation, Active Directory, Linux privilege escalation, web security and Python tooling" width="100%" />
 
 ## SELECTED WORK
 
