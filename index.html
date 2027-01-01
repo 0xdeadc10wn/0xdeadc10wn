@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="0xdeadc10wn's live GitHub activity dashboard: contributions, repository activity, languages and projects.">
+  <title>0xdeadc10wn // Activity Monitor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050914; --panel: rgba(10, 21, 42, .78); --panel-strong: #0b1830;
+      --line: rgba(91, 147, 220, .28); --text: #e3efff; --muted: #8ba2c8;
+      --blue: #4ab7ff; --violet: #a77cff; --cyan: #64d5e5; --green: #62dfbd;
+      --shadow: 0 18px 55px rgba(0,0,0,.32);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(41,107,205,.22), transparent 36%),
+        radial-gradient(ellipse at 88% 14%, rgba(117,72,199,.18), transparent 30%),
+        radial-gradient(ellipse at 50% 85%, rgba(27,102,160,.11), transparent 42%),
+        var(--bg);
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .28;
+      background-image: linear-gradient(rgba(101,151,219,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(101,151,219,.07) 1px, transparent 1px);
+      background-size: 34px 34px; mask-image: linear-gradient(to bottom, black, transparent 92%);
+    }
+    body::after {
+      content: ""; position: fixed; z-index: -1; width: 42vw; height: 42vw; min-width: 360px; min-height: 360px;
+      top: -18vw; left: -12vw; border-radius: 50%; background: rgba(42,128,255,.12); filter: blur(85px);
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform: translate(0,0) scale(.9); } to { transform: translate(48vw,28vh) scale(1.18); } }
+    @keyframes pulse { 0%,100% { opacity:.45; box-shadow:0 0 0 0 rgba(82,183,255,0); } 50% { opacity:1; box-shadow:0 0 16px 3px rgba(82,183,255,.22); } }
+    @keyframes borderFlow { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+    @keyframes scan { 0% { transform:translateX(-130%); opacity:0; } 12% { opacity:.35; } 88% { opacity:.15; } 100% { transform:translateX(130%); opacity:0; } }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: #a8d7ff; }
+    button, input { font: inherit; }
+    .shell { width:min(1240px, calc(100% - 36px)); margin:0 auto; position:relative; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:24px 0 18px; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:12px; font:700 13px ui-monospace, monospace; letter-spacing:1.6px; }
+    .brand-mark { display:grid; place-items:center; width:34px; height:34px; border:1px solid rgba(98,184,255,.55); border-radius:10px; color:var(--blue); box-shadow:0 0 22px rgba(65,157,255,.17), inset 0 0 15px rgba(65,157,255,.12); }
+    .nav { display:flex; align-items:center; gap:20px; color:var(--muted); font:11px ui-monospace, monospace; letter-spacing:1px; }
+    .nav a:hover { color:var(--blue); }
+    .status { display:flex; align-items:center; gap:8px; color:#9bc9e9; font:10px ui-monospace, monospace; letter-spacing:1px; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2.2s infinite; }
+    .hero { padding:58px 0 36px; display:grid; grid-template-columns:1.2fr .8fr; gap:34px; align-items:end; }
+    .eyebrow { color:var(--blue); font:11px ui-monospace,monospace; letter-spacing:2px; text-transform:uppercase; }
+    h1 { margin:12px 0 10px; font:800 clamp(36px,6vw,68px)/1.05 ui-monospace,monospace; letter-spacing:-3px; }
+    .gradient-text { background:linear-gradient(100deg,#eff7ff 5%,#72caff 52%,#b394ff 94%); background-clip:text; color:transparent; }
+    .hero p { max-width:690px; color:var(--muted); font-size:16px; margin:0; }
+    .hero-aside { justify-self:end; width:min(100%,340px); padding:18px 20px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,rgba(20,45,82,.8),rgba(10,17,35,.82)); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .hero-aside::after { content:""; position:absolute; inset:0 auto 0 0; width:2px; background:linear-gradient(transparent,var(--blue),var(--violet),transparent); }
+    .aside-label { color:var(--muted); font:10px ui-monospace,monospace; letter-spacing:1.6px; }
+    .aside-value { margin-top:7px; font:16px ui-monospace,monospace; color:#d8eaff; }
+    .aside-foot { margin-top:14px; padding-top:12px; border-top:1px solid var(--line); color:#7f99c1; font:10px ui-monospace,monospace; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:14px; margin:28px 0 14px; }
+    h2 { margin:0; font:700 14px ui-monospace,monospace; letter-spacing:1.7px; text-transform:uppercase; }
+    .section-meta { color:#6f88ae; font:10px ui-monospace,monospace; letter-spacing:1px; }
+    .panel {
+      border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,rgba(13,27,52,.88),rgba(7,14,29,.88));
+      box-shadow:var(--shadow); position:relative; overflow:hidden;
+      transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+    }
+    .panel:hover { transform:translateY(-3px); border-color:rgba(86,174,255,.58); box-shadow:0 20px 58px rgba(0,0,0,.4),0 0 25px rgba(60,142,255,.09); }
+    .panel::before { content:""; position:absolute; top:0; bottom:0; left:-40%; width:30%; background:linear-gradient(90deg,transparent,rgba(94,173,255,.075),transparent); transform:skewX(-18deg); animation:scan 9s ease-in-out infinite; pointer-events:none; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .stat { padding:19px 20px; min-height:112px; }
+    .stat-label { color:#89a6d0; font:10px ui-monospace,monospace; letter-spacing:1.1px; }
+    .stat-value { margin-top:10px; font:700 30px ui-monospace,monospace; color:#eef6ff; }
+    .stat-sub { margin-top:1px; color:#7089b2; font:10px ui-monospace,monospace; }
+    .activity { padding:20px; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap; }
+    .tabs { display:flex; gap:6px; padding:4px; background:#071126; border:1px solid var(--line); border-radius:9px; }
+    .tabs button { cursor:pointer; border:0; border-radius:6px; padding:7px 12px; color:#8ea7cb; background:transparent; font:10px ui-monospace,monospace; letter-spacing:.7px; }
+    .tabs button[aria-pressed="true"] { color:#fff; background:linear-gradient(110deg,#174c82,#302c6c); box-shadow:inset 0 0 0 1px rgba(113,177,255,.22); }
+    .chart-wrap { position:relative; min-height:265px; }
+    #activity-chart { width:100%; height:265px; display:block; overflow:visible; }
+    .chart-grid { stroke:rgba(105,146,202,.16); stroke-dasharray:3 7; }
+    .chart-line { fill:none; stroke:url(#chartGradient); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 7px rgba(79,175,255,.42)); }
+    .chart-area { fill:url(#areaGradient); }
+    .chart-point { fill:#d9f0ff; stroke:#3da9ff; stroke-width:2; cursor:crosshair; }
+    .tooltip { position:absolute; display:none; pointer-events:none; z-index:3; min-width:145px; padding:9px 11px; background:#071126; border:1px solid #3d70a8; border-radius:8px; box-shadow:0 10px 30px #0008; color:#e4f1ff; font:11px ui-monospace,monospace; }
+    .chart-foot { display:flex; justify-content:space-between; gap:12px; color:#748eb6; font:10px ui-monospace,monospace; }
+    .lower-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:14px; margin-top:14px; }
+    .heat-panel,.language-panel,.repo-panel { padding:20px; }
+    .heatmap { display:grid; grid-auto-flow:column; grid-template-rows:repeat(7,11px); grid-auto-columns:11px; gap:4px; overflow-x:auto; padding:4px 2px 10px; }
+    .heat-cell { width:11px; height:11px; border-radius:3px; background:#15233d; border:1px solid rgba(87,126,180,.12); cursor:help; transition:transform .12s,filter .12s; }
+    .heat-cell:hover { transform:scale(1.45); filter:brightness(1.4); z-index:1; }
+    .heat-1 { background:#19436c; }.heat-2 { background:#216da5; }.heat-3 { background:#3199d5; }.heat-4 { background:#82d6ff; }
+    .heat-legend { display:flex; justify-content:flex-end; gap:5px; align-items:center; color:#7189b0; font:9px ui-monospace,monospace; margin-top:10px; }
+    .heat-legend .heat-cell { cursor:default; }
+    .languages { display:grid; gap:13px; }
+    .language-row { display:grid; grid-template-columns:100px 1fr 48px; gap:10px; align-items:center; color:#bfd0e9; font:11px ui-monospace,monospace; }
+    .language-track { height:7px; border-radius:8px; background:#172641; overflow:hidden; }
+    .language-fill { height:100%; border-radius:8px; width:0; transition:width .8s cubic-bezier(.2,.7,.2,1); box-shadow:0 0 12px currentColor; }
+    .repo-toolbar { display:flex; gap:10px; align-items:center; margin:14px 0; }
+    .repo-search { width:100%; padding:10px 12px; color:var(--text); background:#071126; border:1px solid var(--line); border-radius:8px; outline:none; }
+    .repo-search:focus { border-color:#4c9ff0; box-shadow:0 0 0 3px rgba(65,154,243,.12); }
+    .repo-list { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .repo-card { padding:15px; border:1px solid rgba(75,121,181,.25); border-radius:10px; background:rgba(6,15,31,.72); transition:border-color .2s,transform .2s; }
+    .repo-card:hover { border-color:rgba(92,177,255,.65); transform:translateY(-2px); }
+    .repo-name { color:#a9d8ff; font:600 13px ui-monospace,monospace; }
+    .repo-desc { color:#91a7c8; font-size:12px; margin:8px 0 12px; min-height:36px; }
+    .repo-meta { display:flex; gap:12px; flex-wrap:wrap; color:#718bb2; font:10px ui-monospace,monospace; }
+    .tag { color:#9db7df; border:1px solid rgba(86,143,205,.3); padding:3px 7px; border-radius:20px; }
+    .footer { display:flex; justify-content:space-between; gap:14px; align-items:center; margin:36px 0 28px; padding:18px 0; border-top:1px solid var(--line); color:#7088ae; font:10px ui-monospace,monospace; letter-spacing:.8px; }
+    .link { color:#90caff; }
+    .empty { color:#849bbd; padding:22px; border:1px dashed var(--line); border-radius:10px; font:12px ui-monospace,monospace; }
+    @media(max-width:850px) { .hero{grid-template-columns:1fr}.hero-aside{justify-self:start}.stats{grid-template-columns:repeat(2,1fr)}.lower-grid{grid-template-columns:1fr} }
+    @media(max-width:560px) { .shell{width:min(100% - 22px,1240px)}.topbar{align-items:flex-start}.nav{gap:10px;font-size:9px}.status{display:none}.hero{padding:38px 0 20px}h1{letter-spacing:-2px}.stats{gap:8px}.stat{padding:14px;min-height:98px}.stat-value{font-size:24px}.activity,.heat-panel,.language-panel,.repo-panel{padding:14px}.repo-list{grid-template-columns:1fr}.toolbar{align-items:flex-start}.chart-wrap{min-height:220px}#activity-chart{height:220px}.footer{flex-direction:column;align-items:flex-start} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">0x</span><span>DEADC10WN <span style="color:#647fa9">//</span> GITHUB TELEMETRY</span></div>
+      <nav class="nav" aria-label="Dashboard navigation">
+        <a href="#activity">ACTIVITY</a><a href="#languages">LANGUAGES</a><a href="#repositories">REPOSITORIES</a>
+      </nav>
+      <div class="status"><span class="status-dot"></span><span id="sync-state">CONNECTING</span></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">PERSONAL WORKSPACE / PUBLIC SIGNAL</div>
+        <h1><span class="gradient-text">0xdeadc10wn</span></h1>
+        <p>A live view of my GitHub activity, experiments and repositories. Contributions are the trail; the work behind them lives in the code.</p>
+      </div>
+      <aside class="hero-aside">
+        <div class="aside-label">DATA WINDOW</div>
+        <div class="aside-value">ROLLING 365 DAYS</div>
+        <div class="aside-foot" id="last-updated">WAITING FOR FIRST SYNC</div>
+      </aside>
+    </section>
+
+    <div class="section-head"><h2>01 / GitHub activity</h2><span class="section-meta">PUBLIC ACCOUNT METRICS</span></div>
+    <section class="stats" aria-label="GitHub activity statistics">
+      <article class="panel stat"><div class="stat-label">CONTRIBUTIONS / 365D</div><div class="stat-value" id="stat-contributions">--</div><div class="stat-sub">COMMITS · ISSUES · PULL REQUESTS · REVIEWS</div></article>
+      <article class="panel stat"><div class="stat-label">COMMITS / 365D</div><div class="stat-value" id="stat-commits">--</div><div class="stat-sub">COMMIT CONTRIBUTIONS</div></article>
+      <article class="panel stat"><div class="stat-label">PUBLIC REPOSITORIES</div><div class="stat-value" id="stat-repos">--</div><div class="stat-sub">OWNED · NON-FORK COUNT</div></article>
+      <article class="panel stat"><div class="stat-label">FOLLOWERS</div><div class="stat-value" id="stat-followers">--</div><div class="stat-sub">PUBLIC PROFILE</div></article>
+    </section>
+
+    <div class="section-head" id="activity"><h2>02 / Activity graph</h2><span class="section-meta">HOVER POINTS FOR DETAIL</span></div>
+    <section class="panel activity">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Activity graph time range">
+          <button type="button" data-range="30" aria-pressed="false">30D</button>
+          <button type="button" data-range="90" aria-pressed="false">90D</button>
+          <button type="button" data-range="365" aria-pressed="true">365D</button>
+        </div>
+        <div class="section-meta" id="graph-caption">DAILY CONTRIBUTIONS · LAST 365 DAYS</div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="activity-chart" viewBox="0 0 1000 265" role="img" aria-label="Interactive daily GitHub contribution graph">
+          <defs><linearGradient id="chartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#42b8ff"/><stop offset="1" stop-color="#b17aff"/></linearGradient><linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4aaeff" stop-opacity=".25"/><stop offset="1" stop-color="#4aaeff" stop-opacity="0"/></linearGradient></defs>
+          <text x="500" y="130" fill="#8199bd" text-anchor="middle" font-family="monospace" font-size="14">Waiting for first statistics sync…</text>
+        </svg>
+        <div class="tooltip" id="chart-tooltip"></div>
+      </div>
+      <div class="chart-foot"><span id="chart-total">TOTAL: --</span><span>DATA SOURCE: GITHUB CONTRIBUTION CALENDAR</span></div>
+    </section>
+
+    <div class="lower-grid">
+      <section class="panel heat-panel">
+        <div class="section-head" style="margin:0 0 16px"><h2>03 / Contribution map</h2><span class="section-meta">365 DAYS</span></div>
+        <div id="heatmap" class="heatmap" aria-label="Contribution heatmap"><div class="empty">Contribution squares will appear after the first sync.</div></div>
+        <div class="heat-legend"><span>LESS</span><i class="heat-cell"></i><i class="heat-cell heat-1"></i><i class="heat-cell heat-2"></i><i class="heat-cell heat-3"></i><i class="heat-cell heat-4"></i><span>MORE</span></div>
+      </section>
+      <section class="panel language-panel" id="languages">
+        <div class="section-head" style="margin:0 0 18px"><h2>04 / Language mix</h2><span class="section-meta">SOURCE BYTES</span></div>
+        <div id="language-list" class="languages"><div class="empty">Language mix will appear after the first sync.</div></div>
+      </section>
+    </div>
+
+    <div class="section-head" id="repositories"><h2>05 / Repository activity</h2><span class="section-meta">MOST RECENTLY PUSHED</span></div>
+    <section class="panel repo-panel">
+      <div class="repo-toolbar">
+        <input id="repo-search" class="repo-search" type="search" placeholder="Filter repositories by name, language or description…" aria-label="Filter repositories">
+      </div>
+      <div id="repo-list" class="repo-list"><div class="empty">Repository activity will appear after the first sync.</div></div>
+    </section>
+
+    <footer class="footer">
+      <span>BUILT WITH GITHUB GRAPHQL · SELF-HOSTED TELEMETRY</span>
+      <span><a class="link" href="https://github.com/0xdeadc10wn">GITHUB PROFILE</a> &nbsp;·&nbsp; <a class="link" href="https://github.com/0xdeadc10wn/0xdeadc10wn">SOURCE</a></span>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+  var activity = [];
+  var repos = [];
+  var rangeDays = 365;
+  var number = new Intl.NumberFormat('en-US');
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  function shortDate(iso) {
+    var date = new Date(iso + 'T00:00:00Z');
+    return date.toLocaleDateString(undefined, {month:'short', day:'numeric', timeZone:'UTC'});
+  }
+  function renderChart() {
+    var data = activity.slice(-rangeDays);
+    var svg = document.getElementById('activity-chart');
+    var tooltip = document.getElementById('chart-tooltip');
+    if (!data.length) return;
+    var width = 1000, height = 265, left = 52, right = 18, top = 18, bottom = 35;
+    var plotW = width - left - right, plotH = height - top - bottom;
+    var max = Math.max(1, data.reduce(function (m, d) { return Math.max(m, d.count); }, 0));
+    var points = data.map(function (d, i) {
+      var x = left + (data.length === 1 ? 0 : i * plotW / (data.length - 1));
+      var y = top + plotH - (d.count / max) * plotH;
+      return {x:x, y:y, item:d};
+    });
+    var line = points.map(function(p, i) { return (i ? 'L' : 'M') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+    var area = line + ' L' + points[points.length-1].x.toFixed(1) + ',' + (top+plotH) + ' L' + left + ',' + (top+plotH) + ' Z';
+    var parts = [
+      '<defs><linearGradient id="chartGradient" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#42b8ff"/><stop offset="1" stop-color="#b17aff"/></linearGradient><linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4aaeff" stop-opacity=".25"/><stop offset="1" stop-color="#4aaeff" stop-opacity="0"/></linearGradient></defs>'
+    ];
+    for (var g = 0; g < 4; g++) {
+      var gy = top + g * plotH / 3;
+      parts.push('<line class="chart-grid" x1="' + left + '" y1="' + gy + '" x2="' + (width-right) + '" y2="' + gy + '"/>');
+      parts.push('<text x="' + (left-12) + '" y="' + (gy+4) + '" fill="#7089ae" font-size="10" text-anchor="end" font-family="monospace">' + Math.round(max * (3-g) / 3) + '</text>');
+    }
+    parts.push('<path class="chart-area" d="' + area + '"/>');
+    parts.push('<path class="chart-line" d="' + line + '"/>');
+    points.forEach(function(p, i) {
+      if (i % Math.max(1, Math.floor(points.length / 18)) === 0 || i === points.length-1) {
+        parts.push('<circle class="chart-point" data-index="' + i + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4"><title>' + p.item.date + ': ' + p.item.count + ' contributions</title></circle>');
+      }
+    });
+    [0, .25, .5, .75, 1].forEach(function(f) {
+      var idx = Math.min(data.length-1, Math.round((data.length-1)*f));
+      parts.push('<text x="' + (left + f*plotW) + '" y="' + (height-8) + '" fill="#7089ae" font-size="10" text-anchor="middle" font-family="monospace">' + shortDate(data[idx].date) + '</text>');
+    });
+    svg.innerHTML = parts.join('');
+    svg.querySelectorAll('.chart-point').forEach(function(point) {
+      point.addEventListener('mouseenter', function(event) {
+        var item = data[Number(point.getAttribute('data-index'))];
+        tooltip.innerHTML = '<strong>' + shortDate(item.date) + '</strong><br>' + number.format(item.count) + ' contributions';
+        tooltip.style.display = 'block';
+        var rect = svg.getBoundingClientRect();
+        var x = Number(point.getAttribute('cx')) / width * rect.width;
+        var y = Number(point.getAttribute('cy')) / height * rect.height;
+        tooltip.style.left = Math.min(rect.width - 160, Math.max(0, x + 8)) + 'px';
+        tooltip.style.top = Math.max(0, y - 48) + 'px';
+      });
+      point.addEventListener('mouseleave', function() { tooltip.style.display = 'none'; });
+      point.addEventListener('focus', function() { point.dispatchEvent(new Event('mouseenter')); });
+    });
+    setText('graph-caption', 'DAILY CONTRIBUTIONS · LAST ' + rangeDays + ' DAYS');
+    setText('chart-total', 'TOTAL: ' + number.format(data.reduce(function (sum, d) { return sum + d.count; }, 0)));
+    document.querySelectorAll('[data-range]').forEach(function(button) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.range) === rangeDays));
+    });
+  }
+  function renderHeatmap() {
+    var root = document.getElementById('heatmap');
+    root.innerHTML = '';
+    activity.slice(-365).forEach(function(day) {
+      var cell = document.createElement('span');
+      var level = day.count === 0 ? 0 : day.count <= 2 ? 1 : day.count <= 5 ? 2 : day.count <= 9 ? 3 : 4;
+      cell.className = 'heat-cell' + (level ? ' heat-' + level : '');
+      cell.title = day.date + ': ' + day.count + ' contributions';
+      cell.setAttribute('aria-label', cell.title);
+      root.appendChild(cell);
+    });
+  }
+  function renderLanguages(languages) {
+    var root = document.getElementById('language-list');
+    root.innerHTML = '';
+    if (!languages.length) { root.innerHTML = '<div class="empty">No language data was returned.</div>'; return; }
+    languages.forEach(function(lang) {
+      var row = document.createElement('div');
+      row.className = 'language-row';
+      var name = document.createElement('span'); name.textContent = lang.name;
+      var track = document.createElement('div'); track.className = 'language-track';
+      var fill = document.createElement('div'); fill.className = 'language-fill';
+      fill.style.background = lang.color || '#62baff';
+      fill.style.color = lang.color || '#62baff';
+      track.appendChild(fill);
+      var percent = document.createElement('span'); percent.textContent = lang.share.toFixed(1) + '%';
+      row.append(name, track, percent); root.appendChild(row);
+      requestAnimationFrame(function() { fill.style.width = lang.share + '%'; });
+    });
+  }
+  function renderRepos(filter) {
+    var root = document.getElementById('repo-list');
+    root.innerHTML = '';
+    var query = (filter || '').toLowerCase();
+    var filtered = repos.filter(function(repo) {
+      return [repo.name, repo.language, repo.description].join(' ').toLowerCase().includes(query);
+    });
+    if (!filtered.length) { root.innerHTML = '<div class="empty">No repositories match that filter.</div>'; return; }
+    filtered.slice(0, 20).forEach(function(repo) {
+      var card = document.createElement('a');
+      card.className = 'repo-card'; card.href = repo.url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+      var name = document.createElement('div'); name.className = 'repo-name'; name.textContent = repo.name;
+      var desc = document.createElement('div'); desc.className = 'repo-desc'; desc.textContent = repo.description || 'No description.';
+      var meta = document.createElement('div'); meta.className = 'repo-meta';
+      var lang = document.createElement('span'); lang.className = 'tag'; lang.textContent = repo.language;
+      var stars = document.createElement('span'); stars.textContent = '★ ' + number.format(repo.stars);
+      var forks = document.createElement('span'); forks.textContent = '⑂ ' + number.format(repo.forks);
+      var pushed = document.createElement('span'); pushed.textContent = repo.pushedAt ? 'PUSHED ' + new Date(repo.pushedAt).toLocaleDateString() : 'NO PUSH DATE';
+      meta.append(lang, stars, forks, pushed); card.append(name, desc, meta); root.appendChild(card);
+    });
+  }
+  function load() {
+    fetch('assets/github-activity.json', {cache:'no-store'})
+      .then(function(response) { if (!response.ok) throw new Error('Stats file is not available yet.'); return response.json(); })
+      .then(function(data) {
+        activity = data.daily || []; repos = data.repositories || [];
+        setText('stat-contributions', number.format(data.summary.contributions));
+        setText('stat-commits', number.format(data.summary.commits));
+        setText('stat-repos', number.format(data.summary.publicRepositories));
+        setText('stat-followers', number.format(data.summary.followers));
+        setText('sync-state', 'SYNCED');
+        setText('last-updated', 'LAST SYNC: ' + new Date(data.meta.generatedAt).toLocaleString());
+        renderChart(); renderHeatmap(); renderLanguages(data.languages || []); renderRepos('');
+      })
+      .catch(function(error) {
+        setText('sync-state', 'AWAITING FIRST SYNC');
+        var msg = document.createElement('div'); msg.className = 'empty';
+        msg.textContent = error.message + ' The workflow must run once on the default branch.';
+        document.getElementById('repo-list').replaceChildren(msg);
+      });
+  }
+  document.querySelectorAll('[data-range]').forEach(function(button) {
+    button.addEventListener('click', function() { rangeDays = Number(button.dataset.range); renderChart(); });
+  });
+  document.getElementById('repo-search').addEventListener('input', function(event) { renderRepos(event.target.value); });
+  load();
+})();
+</script>
+</body>
+</html>
