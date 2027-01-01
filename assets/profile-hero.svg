@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+<title id="title">0xdeadc10wn cyber security profile banner</title>
+<desc id="desc">A midnight-blue cyberpunk scene with a hooded silhouette, moon, torii gate, distant city lights and a terminal-inspired identity panel.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050916"/><stop offset=".58" stop-color="#0a1530"/><stop offset="1" stop-color="#100d29"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0c1832" stop-opacity=".92"/><stop offset="1" stop-color="#080d1d" stop-opacity=".88"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4ea8ff"/><stop offset=".56" stop-color="#7b8dff"/><stop offset="1" stop-color="#bb82ff"/></linearGradient>
+  <radialGradient id="moon"><stop stop-color="#eff6ff" stop-opacity=".95"/><stop offset=".72" stop-color="#a9caff" stop-opacity=".7"/><stop offset="1" stop-color="#75a6ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow"><stop stop-color="#387fff" stop-opacity=".32"/><stop offset="1" stop-color="#387fff" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#6e9de0" stroke-opacity=".075" stroke-width=".7"/></pattern>
+  <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1200" height="330" rx="16" fill="url(#bg)"/>
+<rect width="1200" height="330" rx="16" fill="url(#grid)"/>
+<ellipse cx="205" cy="160" rx="245" ry="190" fill="url(#glow)"/>
+<ellipse cx="1035" cy="270" rx="260" ry="130" fill="#34227a" opacity=".14" filter="url(#blur)"/>
+<circle cx="178" cy="112" r="87" fill="url(#moon)"/>
+<circle cx="178" cy="112" r="65" fill="#dceaff" opacity=".12"/>
+<path d="M0 240L90 205 160 229 235 190 315 236 390 205 470 245V330H0Z" fill="#071022"/>
+<path d="M0 265L74 238 135 257 206 224 278 265 345 238 420 270V330H0Z" fill="#09162d"/>
+<g fill="#10213f" opacity=".95">
+<path d="M0 214h36v-45h22v45h26v-70h25v70h29v-36h22v36h24v-60h20v60h34v-42h27v42h29v-75h22v75h34v-50h28v50h36v-31h26v31h26v-62h22v62h30v-46h21v46h32v-80h24v80h38v-43h26v43h27v-58h23v58h34v-35h26v35h34v-68h25v68h34v-40h27v40h28v-58h24v58h28v-32h20v32h50v116H0Z"/>
+</g>
+<g fill="#4ea8ff" opacity=".6">
+<rect x="20" y="185" width="3" height="3"/><rect x="53" y="156" width="3" height="3"/><rect x="101" y="193" width="3" height="3"/><rect x="146" y="176" width="3" height="3"/><rect x="249" y="183" width="3" height="3"/><rect x="289" y="209" width="3" height="3"/><rect x="348" y="189" width="3" height="3"/><rect x="397" y="215" width="3" height="3"/>
+</g>
+<!-- torii silhouette -->
+<g fill="none" stroke="#243c70" stroke-width="9" opacity=".82">
+<path d="M54 227V165M132 227V165M40 165H146M30 151Q94 133 157 151M46 142Q94 131 141 142"/>
+</g>
+<path d="M0 286Q120 258 245 289T500 285" fill="none" stroke="#447bd0" stroke-opacity=".28" stroke-width="2"/>
+<!-- hooded silhouette -->
+<g>
+  <path d="M165 330Q168 278 190 243Q205 219 220 213L232 184Q222 162 225 132Q230 77 278 68Q324 62 341 113Q350 145 337 183L350 210Q381 222 397 255Q410 282 414 330Z" fill="#050a16"/>
+  <path d="M222 140Q221 82 272 66Q318 58 340 112Q331 103 317 103Q297 84 265 105Q245 119 238 151Z" fill="#101b35"/>
+  <path d="M238 152Q256 124 289 119Q317 116 334 146Q331 178 313 197Q288 219 260 195Q240 176 238 152Z" fill="#091225"/>
+  <path d="M247 154Q276 132 322 147" fill="none" stroke="#263e70" stroke-width="2" opacity=".75"/>
+  <path d="M194 247Q225 220 273 211Q323 210 367 244L407 330H168Z" fill="#080f20"/>
+  <path d="M232 223L278 274L329 222" fill="none" stroke="#1d3158" stroke-width="3"/>
+  <path d="M279 276L291 330" stroke="#2c4c84" stroke-width="2" opacity=".55"/>
+</g>
+<rect x="446" y="34" width="720" height="262" rx="13" fill="url(#panel)" stroke="#31558d" stroke-opacity=".8"/>
+<rect x="446" y="34" width="4" height="262" rx="2" fill="url(#blue)"/>
+<path d="M468 62H1142" stroke="#2a436d" stroke-width="1"/>
+<text x="474" y="57" fill="#83a5d9" font-size="10" letter-spacing="2.2" font-family="monospace">PERSONAL WORKSPACE / OFFENSIVE SECURITY</text>
+<text x="474" y="132" fill="#edf4ff" font-size="54" font-weight="700" letter-spacing="1.4" font-family="monospace">0xdeadc10wn</text>
+<rect x="476" y="151" width="70" height="3" rx="1.5" fill="url(#blue)"/>
+<text x="474" y="185" fill="#b7c9e9" font-size="18" letter-spacing="3" font-family="monospace">LEARN  /  TEST  /  UNDERSTAND</text>
+<text x="474" y="224" fill="#8ea4ca" font-size="13" font-family="monospace">Linux  ·  Windows &amp; AD  ·  Web Security  ·  Python</text>
+<text x="474" y="260" fill="#80baff" font-size="12" letter-spacing="1.8" font-family="monospace">BUILD. BREAK. LEARN. REPEAT.</text>
+<g transform="translate(1088 76)" opacity=".9">
+  <circle r="27" fill="#101e3a" stroke="#477cc7"/>
+  <path d="M-11 -8L0 -17L11 -8V8L0 17L-11 8Z" fill="none" stroke="#8dc6ff" stroke-width="1.5"/>
+  <path d="M-5 -4L-1 0L-5 4M3 -4L7 0L3 4" fill="none" stroke="#b79aff" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<path d="M446 310H1166" stroke="url(#blue)" stroke-opacity=".7"/>
+<text x="1165" y="322" text-anchor="end" fill="#627ca8" font-size="8" letter-spacing="1.5" font-family="monospace">NO SHORTCUTS / JUST REPS</text>
+</svg>
