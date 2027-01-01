@@ -158,7 +158,7 @@
           <button type="button" data-range="90" aria-pressed="false">90D</button>
           <button type="button" data-range="365" aria-pressed="true">365D</button>
         </div>
-        <div class="section-meta" id="graph-caption">DAILY CONTRIBUTIONS · LAST 365 DAYS</div>
+        <div style="display:flex;align-items:center;gap:12px"><div class="section-meta" id="graph-caption">DAILY CONTRIBUTIONS · LAST 365 DAYS</div><button id="refresh-data" type="button" style="cursor:pointer;border:1px solid rgba(86,143,205,.4);border-radius:7px;padding:7px 11px;background:#0b1b35;color:#a9d8ff;font:10px ui-monospace,monospace;letter-spacing:.8px">↻ SYNC</button></div>
       </div>
       <div class="chart-wrap">
         <svg id="activity-chart" viewBox="0 0 1000 265" role="img" aria-label="Interactive daily GitHub contribution graph">
@@ -318,8 +318,9 @@
       meta.append(lang, stars, forks, pushed); card.append(name, desc, meta); root.appendChild(card);
     });
   }
-  function load() {
-    fetch('assets/github-activity.json', {cache:'no-store'})
+  function load(manual) {
+    if (manual) setText('sync-state', 'SYNCING');
+    fetch('assets/github-activity.json?refresh=' + Date.now(), {cache:'no-store'})
       .then(function(response) { if (!response.ok) throw new Error('Stats file is not available yet.'); return response.json(); })
       .then(function(data) {
         activity = data.daily || []; repos = data.repositories || [];
@@ -342,6 +343,7 @@
     button.addEventListener('click', function() { rangeDays = Number(button.dataset.range); renderChart(); });
   });
   document.getElementById('repo-search').addEventListener('input', function(event) { renderRepos(event.target.value); });
+  document.getElementById('refresh-data').addEventListener('click', function() { load(true); });
   load();
 })();
 </script>
