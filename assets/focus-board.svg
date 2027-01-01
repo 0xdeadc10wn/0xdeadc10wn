@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title desc">
+<title id="title">Current learning focus</title>
+<desc id="desc">A dark navy dashboard showing current workstreams: OSCP preparation, Windows and Active Directory, and Linux and web exploitation practice.</desc>
+<defs>
+  <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39a7ff"/><stop offset=".55" stop-color="#6c89ff"/><stop offset="1" stop-color="#aa75ff"/></linearGradient>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#41628f" stroke-opacity=".11"/></pattern>
+</defs>
+<rect width="1200" height="220" rx="13" fill="#070d1b" stroke="#284776"/>
+<rect width="1200" height="220" rx="13" fill="url(#grid)"/>
+<text x="28" y="34" fill="#8ca8d5" font-family="monospace" font-size="11" letter-spacing="2">CURRENT OPERATIONS / LEARNING ROADMAP</text>
+<text x="1172" y="34" text-anchor="end" fill="#617da9" font-family="monospace" font-size="9" letter-spacing="1.3">IN PROGRESS</text>
+<path d="M28 48H1172" stroke="#21395e"/>
+<rect x="28" y="64" width="1144" height="52" rx="7" fill="#0d1a32" stroke="#315c98"/>
+<rect x="28" y="64" width="4" height="52" rx="2" fill="url(#line)"/>
+<text x="50" y="85" fill="#68baff" font-family="monospace" font-size="9" letter-spacing="1.5">PRIMARY OBJECTIVE</text>
+<text x="50" y="104" fill="#e7f1ff" font-family="monospace" font-size="17" letter-spacing="1.4">OSCP PREPARATION</text>
+<text x="1148" y="96" text-anchor="end" fill="#b6a0ff" font-family="monospace" font-size="10" letter-spacing="1.4">PRACTICE → UNDERSTAND → DOCUMENT</text>
+<g>
+<rect x="28" y="132" width="356" height="65" rx="7" fill="#0a1428" stroke="#294875"/>
+<text x="46" y="153" fill="#6cbaff" font-family="monospace" font-size="9" letter-spacing="1.4">01 / WINDOWS</text>
+<text x="46" y="176" fill="#e0eaff" font-family="monospace" font-size="15">ACTIVE DIRECTORY</text>
+<text x="46" y="190" fill="#8096b9" font-family="monospace" font-size="9">LDAP · Kerberos · SMB · Domain paths</text>
+</g>
+<g>
+<rect x="422" y="132" width="356" height="65" rx="7" fill="#0a1428" stroke="#294875"/>
+<text x="440" y="153" fill="#8b9fff" font-family="monospace" font-size="9" letter-spacing="1.4">02 / LINUX</text>
+<text x="440" y="176" fill="#e0eaff" font-family="monospace" font-size="15">PRIVILEGE ESCALATION</text>
+<text x="440" y="190" fill="#8096b9" font-family="monospace" font-size="9">Enumeration · Permissions · Services</text>
+</g>
+<g>
+<rect x="816" y="132" width="356" height="65" rx="7" fill="#0a1428" stroke="#294875"/>
+<text x="834" y="153" fill="#b28cff" font-family="monospace" font-size="9" letter-spacing="1.4">03 / WEB &amp; TOOLING</text>
+<text x="834" y="176" fill="#e0eaff" font-family="monospace" font-size="15">EXPLOITATION &amp; PYTHON</text>
+<text x="834" y="190" fill="#8096b9" font-family="monospace" font-size="9">Web security · Small tools · Debugging</text>
+</g>
+</svg>
